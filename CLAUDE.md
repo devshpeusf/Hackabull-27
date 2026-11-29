@@ -1,0 +1,150 @@
+# Hackabull — Project Rules
+
+Official website for **Hackabull**, SHPE USF's spring hackathon. Built by the
+SHPE USF Tech Web Dev team. These rules come from a review of the HackJam 26
+site (fall 2026): keep what worked there, fix what didn't.
+
+> Fill in when known: event date, venue, registration URL, theme, MLH status.
+
+## Priorities (in order)
+
+1. **Essentials first.** Date, location, Apply, and FAQ must be reachable in one
+   tap from the first screen, with no gate, intro, or scroll in the way.
+2. **Fast on a phone.** Most visitors arrive from a shared link on mobile data
+   or campus Wi-Fi.
+3. **Accessible.** Every animation has a reduced-motion version; everything
+   works with a keyboard.
+4. **Memorable.** One strong visual concept carried through the whole page.
+   Spectacle wraps around the essentials; it never replaces them.
+
+## Stack
+
+- **Next.js (App Router), static output, deployed on Vercel.** The site should
+  prerender as fully static (`○` in `next build`). No server, database, or
+  accounts on this site. Registration lives on its own platform.
+- **This Next.js version may differ from your training data.** Read the relevant
+  guide in `node_modules/next/dist/docs/` before writing Next.js code, and
+  follow deprecation notices.
+- **Tailwind CSS v4** for styling. **`next/font`** for every font (no `<link>`
+  to Google Fonts).
+- **One animation library: GSAP** (with ScrollTrigger), registered once in
+  `src/lib/gsap.ts`. Do not add Framer Motion or another library alongside it
+  without a team decision.
+- **shadcn/ui** components are copied in with `npx shadcn@latest add …`. Never
+  install `shadcn` as a dependency; it's a CLI.
+- Build tools, linters, and type packages go in `devDependencies`.
+
+## Content
+
+- All event content lives in **`src/config/site.ts`**: dates, links, tracks,
+  schedule, sponsors, judges, team, FAQ. Components read from it; they never
+  hard-code event facts.
+- Adding a judge, sponsor, or FAQ entry should be a one-file change that a
+  non-developer can make.
+- Empty optional fields (role, photo, social link) must hide their line in the
+  UI rather than render a blank or "TBA".
+
+## Performance budget
+
+- **First screen under 1 MB total** (HTML + CSS + JS + images + fonts).
+  Measure it; don't guess.
+- Use **`next/image`** with a correct `sizes` prop for every raster image. Plain
+  `<img>` only where `next/image` can't work, with a comment saying why.
+- **No large animated GIF/WebP.** Use short, muted, looping MP4/WebM
+  (`playsInline`, `preload="metadata"`, with a poster image) for anything over
+  ~200 KB.
+- Convert team/judge photos to WebP or AVIF at ≤640px wide before committing.
+- Lazy-load anything below the fold. Heavy effects (WebGL, canvas) mount only
+  when near the viewport, pause when off-screen, and release their resources
+  on unmount. Browsers cap WebGL contexts at about 16.
+- Default to Server Components. Add `"use client"` only to the component that
+  needs interactivity, not to whole sections.
+
+## Animation and accessibility
+
+- Every animation ships with its reduced-motion behavior **in the same PR**.
+  Use `gsap.matchMedia()` with `(prefers-reduced-motion: no-preference)` /
+  `(reduce)`. Under reduced motion, content must still be reachable. A frozen
+  marquee hiding most of its items is a bug; swap it for a scroll rail.
+- Scroll-driven set-pieces: scroll position is the single source of truth.
+  Call `ScrollTrigger.refresh()` after layout changes.
+- Any intro or splash screen:
+  - shows only on the first visit (remember it in `localStorage`)
+  - has a visible **Skip** control and works from the keyboard
+  - shows the date and Apply link on the intro itself
+  - never locks scrolling for longer than the intro runs
+- Text over animated or gradient backgrounds must meet WCAG AA contrast.
+- Pixel and display fonts are for headings only; body text uses a readable font.
+- External links: `target="_blank" rel="noopener noreferrer"`.
+- Images need real `alt` text; decorative images get `alt=""` and `aria-hidden`.
+- Test at 390px wide before merging layout changes. Don't size things in `vw`
+  when they're spaced in `vh` (or the reverse) without checking a phone.
+
+## SEO and sharing (required before launch)
+
+- `metadata` in `src/app/layout.tsx` with `metadataBase`, `title`,
+  `description`, `openGraph`, and `twitter`.
+- An Open Graph image (`src/app/opengraph-image.*`, 1200×630) showing the
+  event name, date, and theme.
+- `src/app/sitemap.ts` and `src/app/robots.ts`.
+- JSON-LD `Event` structured data (name, startDate, endDate, location,
+  organizer, url).
+- Check previews in Discord, iMessage, and LinkedIn before announcing.
+
+## Security
+
+- Set headers in `next.config.ts` (or `vercel.ts`): Content-Security-Policy,
+  `frame-ancestors 'none'`, `Referrer-Policy: strict-origin-when-cross-origin`,
+  `X-Content-Type-Options: nosniff`, `Permissions-Policy`. Update the CSP
+  whenever a new third-party script or embed is added.
+- Never commit secrets. `.env*` stays in `.gitignore`. Only expose values
+  through `NEXT_PUBLIC_` when they're safe to be public.
+- `npm audit --omit=dev` must be clean of high and critical issues before
+  launch. Keep Next.js on its latest patch release.
+- Don't add forms that collect personal data here; link to the registration
+  platform.
+
+## Event-day mode
+
+Plan these from the start, not the night before:
+
+- Schedule, with the current block highlighted from the event's time zone
+  (America/New_York)
+- A "happening now" banner
+- Discord and Wi-Fi info, venue map, parking
+- Submission link and deadline, judging info
+- MLH trust badge and Code of Conduct link (if an MLH Member Event)
+
+## Repo and workflow
+
+- Branch off `main`, open a PR, and get one review before merging.
+- CI (GitHub Actions) on every PR: `npm ci`, `npm run lint`, `npm run build`,
+  `npm audit --omit=dev --audit-level=high`.
+- Keep the README current: how to run the site, where content lives, and how
+  to add a judge, sponsor, or FAQ entry.
+- Delete what's unused: template SVGs, empty folders, old assets.
+  `.DS_Store` stays in `.gitignore`.
+- Split global CSS by feature once it passes about 300 lines. Keep keyframes
+  next to the feature that uses them.
+- Comments explain **why**, not what, especially for animation timing and
+  layout workarounds.
+- Log notable changes in the Changelog below: date, files, and the reason.
+
+## Launch checklist
+
+- [ ] Lighthouse mobile: Performance ≥ 90, Accessibility ≥ 95
+- [ ] First screen under 1 MB
+- [ ] Tested on a real iPhone and Android, portrait and landscape
+- [ ] Tested with reduced motion on
+- [ ] Keyboard-only walkthrough
+- [ ] Date, location, Apply visible without a gate or scrolling
+- [ ] OG preview checked in Discord, iMessage, LinkedIn
+- [ ] sitemap.xml, robots.txt, JSON-LD Event present
+- [ ] Security headers verified
+- [ ] `npm audit --omit=dev` clean; Next.js on latest patch
+- [ ] All external links work
+- [ ] No unused assets or template files
+
+## Changelog
+
+<!-- Newest first. ### YYYY-MM-DD — Short title, then bullets: file — what and why. -->

@@ -1,0 +1,29 @@
+# Dependencies
+node_modules/
+
+# Next.js
+.next/
+out/
+build/
+
+# Environment — never commit secrets
+.env
+.env.*
+
+# Deployment
+.vercel
+
+# OS
+.DS_Store
+Thumbs.db
+
+# Editors
+.idea/
+*.swp
+
+# TypeScript
+*.tsbuildinfo
+next-env.d.ts
+
+# Local Claude Code settings (shared settings in .claude/settings.json are committed)
+.claude/settings.local.json
