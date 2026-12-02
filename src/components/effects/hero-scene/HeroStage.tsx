@@ -18,6 +18,14 @@ import { HeroScene } from "./HeroScene";
 // (it covers by height), so request images for the stage width, not 100vw.
 const STAGE_SIZES = "(max-aspect-ratio: 16/9) 178vh, 100vw";
 
+/** One entry in the row of essentials under the dates. */
+export type HeroLink = {
+  label: string;
+  href: string;
+  /** Opens in a new tab with rel="noopener noreferrer"; false for mailto:. */
+  external: boolean;
+};
+
 function StageImage({
   name,
   layer,
@@ -60,6 +68,7 @@ export function HeroStage({
   kicker,
   tagline,
   dates,
+  links,
   logo,
 }: {
   titleText: string;
@@ -72,6 +81,8 @@ export function HeroStage({
   tagline: string[];
   /** One line under "Spring 2027", e.g. "March 27–28"; empty hides it. */
   dates: string;
+  /** Code of Conduct and contact, under the dates; an empty array hides the row. */
+  links: HeroLink[];
   /** Top-left corner mark; empty src hides it. */
   logo: { src: string; alt: string };
 }) {
@@ -107,7 +118,7 @@ export function HeroStage({
       </div>
 
       {/* Title lockup, right-aligned: organizer + venue, HACKABULL, season +
-          year, then the days.
+          year, the days, then the Code of Conduct and contact links.
           The artwork is the visible HACKABULL; the heading's real text is the
           sr-only span. */}
       {/* Phones only: soft shade behind the title for legibility. */}
@@ -146,6 +157,28 @@ export function HeroStage({
         {dates ? (
           <p className="hb-title-tagline hb-title-dates">
             {dates}
+          </p>
+        ) : null}
+        {links.length ? (
+          <p className="hb-title-links">
+            {links.map((link, i) => (
+              <span key={link.href} className="hb-title-part">
+                <a
+                  className="hb-title-link"
+                  href={link.href}
+                  {...(link.external
+                    ? { target: "_blank", rel: "noopener noreferrer" }
+                    : {})}
+                >
+                  {link.label}
+                </a>
+                {i < links.length - 1 ? (
+                  <span className="hb-title-sep" aria-hidden="true">
+                    {" \u00b7"}
+                  </span>
+                ) : null}
+              </span>
+            ))}
           </p>
         ) : null}
       </div>

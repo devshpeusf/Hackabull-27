@@ -184,7 +184,8 @@ export const siteConfig = {
     instagram: "https://www.instagram.com/hackabull/",
     discord: "", // PLACEHOLDER — invite link
     linkedin: "https://www.linkedin.com/company/shpe-usf",
-    email: "", // PLACEHOLDER — public contact address
+    /** Public inbox for hacker questions; shown in the hero and the footer. */
+    email: "hackabull.dev@gmail.com",
   } satisfies Socials,
 
   tracks: [
