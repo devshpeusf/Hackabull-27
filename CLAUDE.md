@@ -149,6 +149,18 @@ Plan these from the start, not the night before:
 
 <!-- Newest first. ### YYYY-MM-DD — Short title, then bullets: file — what and why. -->
 
+### 2026-12-02 — Event dates and organizer in the hero
+
+- `src/config/site.ts` — real dates: March 27–28, 2027 (`display`, new `days`,
+  `start`/`end`; the hours are still placeholders). Feeds the hero, OG image
+  and JSON-LD.
+- `Hero.tsx`, `HeroStage.tsx`, `hero-scene.css`, `HeroScene.tsx` — top line is
+  now "SHPE USF · University of South Florida · Tampa, FL" (organizer from
+  `site.ts`), splitting after SHPE USF on portrait phones so it fits. New
+  "March 27–28" line under SPRING 2027, both in the castle's shaded sandstone
+  (#b97a3c, dark enough to read over clouds). No icons. The days line is part
+  of the load-in.
+
 ### 2026-12-02 — Hero: logo, text subtitle, no sound
 
 - `hero-scene/scene.ts`, `HeroScene.tsx` — a cancelled scene now bails before

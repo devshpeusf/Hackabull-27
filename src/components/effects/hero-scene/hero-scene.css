@@ -128,8 +128,12 @@
 .hb-title {
   container-type: inline-size;
   --title-ink-right: 2.14cqw;
-  /* White, to match the HACKABULL artwork; one value for both text lines. */
+  /* White, to match the HACKABULL artwork (organizer + venue line). */
   --hb-title-ink: #fff;
+  /* Castle sandstone in its shaded tone (the castle's stone runs from about
+     rgb(199 137 71) in shade to rgb(236 191 147) in sun): dark enough to
+     read over the white clouds. SPRING 2027 and the days under it. */
+  --hb-sandstone: #b97a3c;
 }
 .hb-title-heading {
   position: relative;
@@ -146,25 +150,25 @@
   line-height: 1.1;
   white-space: nowrap;
 }
-/* Equal visual gaps (6.5% of the title width) between the letters of each
+/* Equal visual gaps (5.3% of the title width) between the letters of each
    line: venue baseline -> HACKABULL cap tops, and HACKABULL baseline ->
    SPRING cap tops. Measured against the artwork, whose letters run from row
    18 to the baseline at row 196 of 245; the swash under K-A hangs below. */
 .hb-title-subtitle {
-  margin-top: 2cqw;
+  margin-top: 0.8cqw;
   font-size: 7.4cqw;
   letter-spacing: 0.12em;
   /* Letter-spacing leaves a gap after the last letter; pull it back out so
      the 7 itself lands on the alignment edge. */
   margin-right: calc(var(--title-ink-right) - 0.12em);
-  color: var(--hb-title-ink);
-  text-shadow:
-    0 0.04em 0.18em rgb(15 23 42 / 0.55),
-    0 0 0.5em rgb(15 23 42 / 0.25);
+  color: var(--hb-sandstone);
+  /* Just a whisper of shadow to lift it off the sky; the shaded-stone tone
+     carries the contrast on its own. */
+  text-shadow: 0 0.03em 0.12em rgb(15 23 42 / 0.22);
 }
 .hb-title-tagline {
   gap: 0.4em;
-  margin: 0 calc(var(--title-ink-right) - 0.06em) 4.4cqw 0;
+  margin: 0 calc(var(--title-ink-right) - 0.06em) 3.2cqw 0;
   /* Floor keeps it legible on phones, where the title is only ~335px wide. */
   font-size: max(3.1cqw, 0.875rem);
   letter-spacing: 0.06em;
@@ -183,12 +187,36 @@
     margin-right: calc(var(--title-ink-right) - 0.02em);
   }
 }
-.hb-title-tagline-icon {
-  width: 1.05em;
-  height: 1.05em;
-  flex: none;
-  stroke-width: 2.25;
-  filter: drop-shadow(0 0.05em 0.15em rgb(15 23 42 / 0.6));
+/* Portrait phones: "SHPE USF · University of South Florida · Tampa, FL" is
+   wider than the screen, so break it after the organizer: pin + SHPE USF on
+   the first line, the venue right-aligned under it. */
+/* Leading space only: the line's flex gap supplies the space after the dot. */
+.hb-title-sep {
+  white-space: pre;
+}
+@container (max-aspect-ratio: 4 / 5) {
+  .hb-title-venue {
+    flex-wrap: wrap;
+    row-gap: 0.25em;
+  }
+  .hb-title-venue .hb-title-sep {
+    display: none;
+  }
+  .hb-title-place {
+    flex-basis: 100%;
+    text-align: right;
+  }
+}
+
+/* The days line under SPRING 2027: same look as the line above HACKABULL,
+   tucked closer so it reads as part of the date. */
+.hb-title-dates {
+  margin-top: 1.6cqw;
+  margin-bottom: 0;
+  color: var(--hb-sandstone);
+  /* Same light shadow as SPRING 2027 (overrides the white line's stronger
+     halo it shares a class with). */
+  text-shadow: 0 0.03em 0.12em rgb(15 23 42 / 0.22);
 }
 
 /* Overlay for the logo: above every scene layer, and click-through except

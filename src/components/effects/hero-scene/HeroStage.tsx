@@ -1,6 +1,5 @@
 import type { CSSProperties } from "react";
 import Image from "next/image";
-import { MapPin } from "lucide-react";
 import { cn } from "@/lib/utils";
 import { heroScene, type StageLayer } from "./config";
 import { HeroScene } from "./HeroScene";
@@ -58,14 +57,20 @@ function StageImage({
 export function HeroStage({
   titleText,
   subtitle,
+  kicker,
   tagline,
+  dates,
   logo,
 }: {
   titleText: string;
   /** Line under HACKABULL, e.g. "Spring 2027"; empty hides it. */
   subtitle: string;
-  /** One line above the title, e.g. the venue; empty hides it. */
+  /** Leads the line above the title, e.g. "SHPE USF"; empty hides it. */
+  kicker: string;
+  /** The rest of the line above the title, e.g. the venue; empty hides it. */
   tagline: string;
+  /** One line under "Spring 2027", e.g. "March 27–28"; empty hides it. */
+  dates: string;
   /** Top-left corner mark; empty src hides it. */
   logo: { src: string; alt: string };
 }) {
@@ -98,14 +103,20 @@ export function HeroStage({
         <StageImage name="grass" layer={layers.grass} front />
       </div>
 
-      {/* Title lockup, centred on one axis: venue, HACKABULL, season + year.
+      {/* Title lockup, right-aligned: organizer + venue, HACKABULL, season +
+          year, then the days.
           The artwork is the visible HACKABULL; the heading's real text is the
           sr-only span. */}
       <div className="hb-title">
         {tagline ? (
-          <p className="hb-title-tagline">
-            <MapPin className="hb-title-tagline-icon" aria-hidden="true" />
-            {tagline}
+          <p className="hb-title-tagline hb-title-venue">
+            {kicker ? (
+              <span>
+                {kicker}
+                <span className="hb-title-sep"> ·</span>
+              </span>
+            ) : null}
+            <span className="hb-title-place">{tagline}</span>
           </p>
         ) : null}
         <h1 className="hb-title-heading">
@@ -127,6 +138,11 @@ export function HeroStage({
             </span>
           ) : null}
         </h1>
+        {dates ? (
+          <p className="hb-title-tagline hb-title-dates">
+            {dates}
+          </p>
+        ) : null}
       </div>
 
       {logo.src ? (

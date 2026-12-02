@@ -13,7 +13,7 @@ import { siteConfig, venueSummary } from "@/config/site";
  * src/components/effects/hero-scene; move or resize its pieces in config.ts.
  */
 export function Hero() {
-  const { name, date, logo } = siteConfig;
+  const { name, date, logo, organizer } = siteConfig;
   const year = date.start.slice(0, 4);
   const subtitle = [date.season, year].filter(Boolean).join(" ");
 
@@ -21,7 +21,9 @@ export function Hero() {
     <HeroStage
       titleText={`${name} ${subtitle}`}
       subtitle={subtitle}
+      kicker={organizer.name}
       tagline={venueSummary()}
+      dates={date.days}
       logo={logo}
     />
   );

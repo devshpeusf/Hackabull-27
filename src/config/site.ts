@@ -15,6 +15,8 @@ export type EventDate = {
   display: string;
   /** Season shown before the year under the hero title ("Spring" -> "Spring 2027"); empty shows the year alone. */
   season: string;
+  /** Days without the year, shown under "Spring 2027" in the hero; empty hides the line. */
+  days: string;
   /** ISO 8601 with offset — feeds JSON-LD `startDate` and the OG image. */
   start: string;
   /** ISO 8601 with offset — feeds JSON-LD `endDate`. */
@@ -142,10 +144,11 @@ export const siteConfig = {
   },
 
   date: {
-    display: "Spring 2027 — PLACEHOLDER, date not announced",
+    display: "March 27–28, 2027",
     season: "Spring",
-    start: "2027-03-20T09:00:00-04:00", // PLACEHOLDER
-    end: "2027-03-21T17:00:00-04:00", // PLACEHOLDER
+    days: "March 27–28",
+    start: "2027-03-27T09:00:00-04:00", // PLACEHOLDER time — confirm start/end hours.
+    end: "2027-03-28T17:00:00-04:00", // PLACEHOLDER time
     timeZone: "America/New_York",
   } satisfies EventDate,
 

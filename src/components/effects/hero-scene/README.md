@@ -2,9 +2,10 @@
 
 The first screen: a painted castle on a hill, clouds drifting across the sky,
 wind moving the grass and bushes, a flock of gulls flying off behind the
-castle, and the HACKABULL title with SPRING 2027 and the venue under it.
-Those two lines are text read from `src/config/site.ts` (`date.season`, the
-year of `date.start`, and the venue), so they never need new artwork.
+castle, and the HACKABULL title: "SHPE USF · venue" above it, SPRING 2027 and
+the days ("March 27–28") under it. Those lines are text read from
+`src/config/site.ts` (`organizer.name`, the venue, `date.season`, the year of
+`date.start`, `date.days`), so they never need new artwork.
 
 The date, venue and Apply button on top of it come from `src/config/site.ts`
 like everything else (see `src/components/sections/Hero.tsx`).
@@ -45,8 +46,9 @@ edges; `width` is the HACKABULL artwork's width as a % of the hero.
 placement: { right: "12%", top: "16%", width: "40%" },
 ```
 
-**Restyle SPRING 2027 or the venue line.** They're `.hb-title-subtitle` and
-`.hb-title-tagline` in `hero-scene.css`, sized in `cqw` (% of the HACKABULL
+**Restyle the text lines.** They're `.hb-title-venue` (top line),
+`.hb-title-subtitle` (SPRING 2027) and `.hb-title-dates` in `hero-scene.css`;
+colours are `--hb-title-ink` and `--hb-sandstone` on `.hb-title`. They're sized in `cqw` (% of the HACKABULL
 artwork's width), so they stay locked to the title at any screen size.
 
 **Move a scene layer.** `x` and `y` are stage pixels on the 1920 x 1080 stage.
