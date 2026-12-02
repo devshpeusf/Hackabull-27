@@ -18,10 +18,16 @@
   /* Size containment needs a definite height. Exactly one screen tall, so
      date and Apply never sit below the fold (CLAUDE.md priority #1); the
      floor only stops it collapsing in tiny embedded views. */
+  /* svh first for browsers without dvh; dvh then tracks the live viewport,
+     so the hero fills the screen exactly whether or not the URL bar is up.
+     The page never scrolls, so dvh does not shift under us. */
   height: 100svh;
-  min-height: 20rem;
+  height: 100dvh;
+  /* Floor for tiny embedded views, but never taller than the screen itself:
+     a fixed 20rem would force the page to scroll on short landscape phones. */
+  min-height: min(20rem, 100svh);
   overflow: hidden;
-  container-type: size;
+  container: hero / size;
   isolation: isolate;
   /* Average sky colour, shown for the instant before the first layer paints. */
   background: #6f9fd8;
@@ -40,7 +46,7 @@
   pointer-events: none;
 }
 
-@container (max-aspect-ratio: 4 / 5) {
+@container hero (max-aspect-ratio: 4 / 5) {
   .hb-stage {
     --fx: var(--hero-focus-x-portrait);
     --fy: var(--hero-focus-y-portrait);
@@ -100,16 +106,16 @@
   width: var(--title-width);
   pointer-events: none;
 }
-@container (max-aspect-ratio: 4 / 5) {
+@container hero (max-aspect-ratio: 4 / 5) {
   .hb-title {
-    right: var(--title-right-portrait);
+    right: calc(var(--title-right-portrait) + env(safe-area-inset-right, 0px));
     top: var(--title-top-portrait);
     width: var(--title-width-portrait);
   }
 }
-@container (max-height: 30rem) and (min-aspect-ratio: 4 / 5) {
+@container hero (max-height: 30rem) and (min-aspect-ratio: 4 / 5) {
   .hb-title {
-    right: var(--title-right-short);
+    right: calc(var(--title-right-short) + env(safe-area-inset-right, 0px));
     top: var(--title-top-short);
     width: var(--title-width-short);
   }
@@ -126,7 +132,7 @@
    container, so cqw here is % of the title's width and everything scales
    with the artwork. */
 .hb-title {
-  container-type: inline-size;
+  container: title / inline-size;
   --title-ink-right: 2.14cqw;
   /* White, to match the HACKABULL artwork (organizer + venue line). */
   --hb-title-ink: #fff;
@@ -170,7 +176,7 @@
   gap: 0.4em;
   margin: 0 calc(var(--title-ink-right) - 0.06em) 3.2cqw 0;
   /* Floor keeps it legible on phones, where the title is only ~335px wide. */
-  font-size: max(3.1cqw, 0.875rem);
+  font-size: clamp(0.8125rem, 3.1cqw, 1.0625rem);
   letter-spacing: 0.06em;
   /* Same white as SPRING 2027; the dark halo keeps it readable over the
      white clouds (WCAG AA). */
@@ -181,7 +187,7 @@
 }
 /* Portrait phones: the line is as wide as the title, so tighten the tracking
    to keep it inside the screen's side margins. */
-@container (max-aspect-ratio: 4 / 5) {
+@container hero (max-aspect-ratio: 4 / 5) {
   .hb-title-tagline {
     letter-spacing: 0.02em;
     margin-right: calc(var(--title-ink-right) - 0.02em);
@@ -191,12 +197,12 @@
 .hb-title-sep {
   white-space: pre;
 }
-/* Portrait phones: the full line is wider than the screen, so it becomes two
-   right-aligned lines, "SHPE USF · Tampa, FL" over "University of South
-   Florida", which also lets the text be bigger (see below). The university
-   (2nd part) moves last and takes a full line of its own; only the dot after
-   SHPE USF stays. Wide screens keep the one-line order. */
-@container (max-aspect-ratio: 4 / 5) {
+/* Narrow or short screens: the full line is wider than the title box, so it
+   becomes two right-aligned lines, "SHPE USF · Tampa, FL" over "University of
+   South Florida", which also lets the text be bigger (see below). The
+   university (2nd part) moves last and takes a full line of its own; only the
+   dot after SHPE USF stays. Roomy screens keep the one-line order. */
+@container hero ((max-aspect-ratio: 4 / 5) or (max-height: 30rem)) {
   .hb-title-venue {
     flex-wrap: wrap;
     justify-content: flex-end;
@@ -221,12 +227,12 @@
 .hb-scrim {
   display: none;
 }
-@container (max-aspect-ratio: 4 / 5) {
+@container hero (max-aspect-ratio: 4 / 5) {
   .hb-scrim {
     display: block;
     position: absolute;
     inset: 0 0 auto;
-    height: 52%;
+    height: 62%;
     z-index: 3;
     pointer-events: none;
     /* Holds its strength down past the dates line, then fades out before
@@ -234,7 +240,8 @@
     background: linear-gradient(
       180deg,
       rgb(15 23 42 / 0.5) 0%,
-      rgb(15 23 42 / 0.42) 62%,
+      rgb(15 23 42 / 0.44) 55%,
+      rgb(15 23 42 / 0.3) 78%,
       rgb(15 23 42 / 0) 100%
     );
   }
@@ -245,14 +252,14 @@
   }
   /* Each part is on its own line now, so it can match the dates' size. */
   .hb-title .hb-title-venue {
-    font-size: max(4.6cqw, 1rem);
+    font-size: clamp(0.8125rem, 4.6cqw, 1.125rem);
   }
   .hb-title-subtitle {
     font-size: 8.6cqw;
   }
   /* Extra class so this beats the base .hb-title-dates rule further down. */
   .hb-title .hb-title-dates {
-    font-size: max(4.6cqw, 1rem);
+    font-size: clamp(0.8125rem, 4.6cqw, 1.125rem);
     margin-top: 1.8cqw;
   }
 }
@@ -266,6 +273,74 @@
   /* Same light shadow as SPRING 2027 (overrides the white line's stronger
      halo it shares a class with). */
   text-shadow: 0 0.03em 0.12em rgb(15 23 42 / 0.22);
+}
+
+/* Code of Conduct + contact, under the days. Body font, not the Cinzel of the
+   lockup: it is small utility text and has to stay readable at 13px, and
+   CLAUDE.md keeps display faces to headings. */
+.hb-title-links {
+  display: flex;
+  flex-wrap: wrap;
+  justify-content: flex-end;
+  align-items: baseline;
+  gap: 0.2em 0.5em;
+  margin: 2cqw calc(var(--title-ink-right) - 0.02em) 0 0;
+  font-family: var(--font-body-face), system-ui, sans-serif;
+  font-size: clamp(0.8125rem, 3.2cqw, 0.9375rem);
+  font-weight: 500;
+  letter-spacing: 0.01em;
+  line-height: 1.35;
+  /* .hb-title is click-through so the painting shows through it; these links
+     are the one thing inside it you can actually reach. */
+  pointer-events: auto;
+}
+.hb-title-links .hb-title-part {
+  white-space: nowrap;
+}
+.hb-title-link {
+  /* Same castle stone as SPRING 2027 and the days: the shaded tone by default,
+     the sunlit one on portrait phones where the scrim sits behind it. Both come
+     from --hb-sandstone, so the whole date block stays one colour. */
+  color: var(--hb-sandstone);
+  text-decoration: underline;
+  text-decoration-color: color-mix(in srgb, currentColor 55%, transparent);
+  text-decoration-thickness: from-font;
+  text-underline-offset: 0.25em;
+  /* Padding gives a finger-sized tap target; the matching negative margin
+     keeps it from pushing the row around. */
+  padding: 0.35em 0.15em;
+  margin: -0.35em -0.15em;
+  /* Touch screens have no hover to aim with, so grow the target there. */
+  @media (pointer: coarse) {
+    padding: 0.7em 0.3em;
+    margin: -0.7em -0.3em;
+  }
+  border-radius: 0.25rem;
+  /* The date lines above use a whisper of shadow because their stone tone
+     carries the contrast. These links are much smaller, so they keep a
+     stronger halo to hold WCAG AA where the sky is brightest. */
+  text-shadow:
+    0 0.04em 0.14em rgb(15 23 42 / 0.55),
+    0 0 0.5em rgb(15 23 42 / 0.35);
+}
+@media (hover: hover) {
+  .hb-title-link:hover {
+    text-decoration-color: currentColor;
+  }
+}
+.hb-title-link:focus-visible {
+  outline: 2px solid #fff;
+  outline-offset: 2px;
+}
+/* Under about 300px of title the two links no longer share a line (measured on
+   a 320px portrait phone and a 568x320 landscape one), so the separator would
+   be left dangling at the end of the first line. The line break separates them
+   instead. Queries the title box, not the screen: it is the width the row
+   actually has to work with. */
+@container title (max-width: 300px) {
+  .hb-title-links .hb-title-sep {
+    display: none;
+  }
 }
 
 /* Overlay for the logo: above every scene layer, and click-through except
@@ -291,18 +366,18 @@
     0 0 0 2px rgb(255 255 255 / 0.85),
     0 0.25rem 0.75rem rgb(15 23 42 / 0.35);
 }
-@container (max-aspect-ratio: 4 / 5) {
+@container hero (max-aspect-ratio: 4 / 5) {
   .hb-logo {
-    top: 1.25rem;
-    left: 1.25rem;
+    top: calc(1.25rem + env(safe-area-inset-top, 0px));
+    left: calc(1.25rem + env(safe-area-inset-left, 0px));
     width: 2.75rem;
     height: 2.75rem;
   }
 }
-@container (max-height: 30rem) and (min-aspect-ratio: 4 / 5) {
+@container hero (max-height: 30rem) and (min-aspect-ratio: 4 / 5) {
   .hb-logo {
-    top: 0.75rem;
-    left: 0.75rem;
+    top: calc(0.75rem + env(safe-area-inset-top, 0px));
+    left: calc(0.75rem + env(safe-area-inset-left, 0px));
     width: 2.5rem;
     height: 2.5rem;
   }
@@ -318,7 +393,7 @@
   display: none;
 }
 @media (prefers-reduced-motion: no-preference) and (scripting: enabled) {
-  .hb-hero:not([data-intro-done]) :is(.hb-title-tagline, .hb-title-word, .hb-title-subtitle, .hb-logo) {
+  .hb-hero:not([data-intro-done]) :is(.hb-title-tagline, .hb-title-word, .hb-title-subtitle, .hb-title-links, .hb-logo) {
     opacity: 0;
     animation: hb-intro-fallback-in 0s 3.5s forwards;
   }

@@ -13,7 +13,8 @@ import { createHeroScene, type HeroSceneController } from "./scene";
  */
 /**
  * Load-in: the haze clears off the painting, then the venue, HACKABULL,
- * SPRING 2027 and the days rise out of a slight blur one after another. The logo simply
+ * SPRING 2027, the days and the links rise out of a slight blur one after
+ * another. The logo simply
  * fades in with the scene, in step with the haze.
  * The start state (hidden lines, haze on) is set in CSS so nothing flashes
  * before this runs. Waits briefly for the painting to decode so the haze
@@ -27,8 +28,11 @@ function playIntro(hero: HTMLElement, cancelled: () => boolean) {
   const word = q<HTMLElement>(".hb-title-word");
   const subtitle = q<HTMLElement>(".hb-title-subtitle");
   const dates = q<HTMLElement>(".hb-title-dates");
+  const links = q<HTMLElement>(".hb-title-links");
   const logo = q<HTMLElement>(".hb-logo");
-  const lines = [tagline, word, subtitle, dates, logo].filter((el): el is HTMLElement => !!el);
+  const lines = [tagline, word, subtitle, dates, links, logo].filter(
+    (el): el is HTMLElement => !!el,
+  );
 
   const tl = gsap.timeline({
     paused: true,
@@ -73,6 +77,14 @@ function playIntro(hero: HTMLElement, cancelled: () => boolean) {
       { y: 12, filter: "blur(6px)" },
       { opacity: 1, y: 0, filter: "blur(0px)", duration: 0.9 },
       1.0,
+    );
+  }
+  if (links) {
+    tl.fromTo(
+      links,
+      { y: 10, filter: "blur(5px)" },
+      { opacity: 1, y: 0, filter: "blur(0px)", duration: 0.8 },
+      1.15,
     );
   }
 

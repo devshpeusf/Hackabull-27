@@ -1,4 +1,4 @@
-import type { Metadata } from "next";
+import type { Metadata, Viewport } from "next";
 // PLACEHOLDER FONTS: Space Grotesk (display / headings) and Inter (body).
 // Swap both when the theme is chosen — CLAUDE.md requires a display font for
 // headings only and a readable font for body text, loaded through next/font.
@@ -64,6 +64,17 @@ export const metadata: Metadata = {
     description: siteConfig.description,
   },
   // opengraph-image.tsx supplies the image for both cards.
+};
+
+/**
+ * `viewportFit: "cover"` lets the hero paint into the notch and home-indicator
+ * areas; hero-scene.css then keeps the logo and title lockup clear of them
+ * with env(safe-area-inset-*). `themeColor` matches the hero's sky so the
+ * browser chrome blends into the first screen on mobile.
+ */
+export const viewport: Viewport = {
+  viewportFit: "cover",
+  themeColor: "#6f9fd8",
 };
 
 export default function RootLayout({ children }: LayoutProps<"/">) {

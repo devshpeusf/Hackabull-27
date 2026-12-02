@@ -149,6 +149,43 @@ Plan these from the start, not the night before:
 
 <!-- Newest first. ### YYYY-MM-DD — Short title, then bullets: file — what and why. -->
 
+### 2026-12-02 — Hero: Code of Conduct + contact, and a real mobile fit
+
+- `src/config/site.ts` — `socials.email` is now `hackabull.dev@gmail.com` (was
+  a PLACEHOLDER). It feeds the hero's contact link.
+- `Hero.tsx`, `HeroStage.tsx` (new `HeroLink` type, `links` prop) — a row under
+  "March 27–28" with the MLH Code of Conduct and the contact address. Each link
+  drops out when its `site.ts` value is empty. Labelled "MLH Code of Conduct"
+  with no MLH badge: `mlh.isMemberEvent` is still false, so nothing may imply
+  membership. Add the trust badge when that flips.
+- `HeroScene.tsx` — the row joins the GSAP load-in (last, at 1.15 s) and the
+  CSS hidden start state, so it behaves like the rest of the lockup.
+- `hero-scene.css`:
+  - **Named containers (`hero` / `title`).** Rules for elements *inside*
+    `.hb-title` were querying `.hb-title` itself, an `inline-size` container
+    that cannot answer `max-aspect-ratio` or `max-height`, so the portrait
+    venue-stacking and font-size rules had silently never applied. They ask
+    the hero by name now.
+  - The venue line also stacks on short landscape; at 48% of a sideways phone
+    the one-line form was wider than its box.
+  - Fixed `rem` floors on nowrap lines became `clamp()`: at 320px the title box
+    is 288px and a 1rem floor pushed text past the screen edge.
+  - `height: 100dvh` (svh fallback) and `min-height: min(20rem, 100svh)`, so
+    the hero is exactly one screen and a short landscape phone never scrolls.
+  - `env(safe-area-inset-*)` on the lockup and logo; `viewportFit: "cover"` in
+    `layout.tsx` makes those resolve.
+  - Links use `--hb-sandstone`, matching SPRING 2027 and the days, with a
+    bigger tap target on coarse pointers.
+- Verified with real device emulation (CDP, not a resized desktop window) at
+  320/390/412/430 portrait, 568x320 and 844x390 landscape, iPad and desktop,
+  in both motion modes: hero fills the viewport exactly, no scrolling in
+  either axis, lockup inside the viewport everywhere.
+- **Known issue:** the date block (days + links) does not meet WCAG AA over
+  the sky — measured 1.4:1–2.9:1 against the brightest 5% of what sits behind
+  it. This predates the links (the days line has the same colour and spot);
+  no text colour fixes it, because white only reaches 3.1:1 there. It needs a
+  darker backdrop behind the block, which is a design call.
+
 ### 2026-12-02 — Hackabull VIII, torito favicon, hero-only page
 
 - `src/config/site.ts` — `name` is now "Hackabull VIII". It flows to the tab
