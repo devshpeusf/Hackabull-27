@@ -149,6 +149,20 @@ Plan these from the start, not the night before:
 
 <!-- Newest first. ### YYYY-MM-DD — Short title, then bullets: file — what and why. -->
 
+### 2026-12-02 — Hackabull VIII, torito favicon, hero-only page
+
+- `src/config/site.ts` — `name` is now "Hackabull VIII". It flows to the tab
+  title, OG/Twitter cards, JSON-LD `Event.name` and the hero's screen-reader
+  title. The painted hero artwork (`public/hero/title-hackabull.webp`) still
+  reads HACKABULL; it needs a re-export to show the numeral.
+- `src/app/icon.png`, `apple-icon.png`, `favicon.ico`, `public/brand/torito.png`
+  — the SHPE tech torito replaces the placeholder icons. Alpha-trimmed and
+  re-squared from the 2000x2000 source so the cow fills the tab icon.
+- `src/app/page.tsx` — placeholder site: the hero is the whole page. About,
+  Tracks, Schedule, Sponsors, Judges, Team, FAQ and Footer are no longer
+  rendered (their `site.ts` content is still PLACEHOLDER) but the components
+  are kept. Bring them back, with Apply on the first screen, before launch.
+
 ### 2026-12-02 — Hero: easier to read on phones
 
 - `HeroStage.tsx`, `hero-scene.css`, `Hero.tsx` — portrait phones only:

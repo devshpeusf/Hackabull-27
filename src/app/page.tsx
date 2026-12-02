@@ -1,16 +1,16 @@
-import { About } from "@/components/sections/About";
-import { FAQ } from "@/components/sections/FAQ";
-import { Footer } from "@/components/sections/Footer";
 import { Hero } from "@/components/sections/Hero";
-import { Judges } from "@/components/sections/Judges";
-import { Schedule } from "@/components/sections/Schedule";
-import { Sponsors } from "@/components/sections/Sponsors";
-import { Team } from "@/components/sections/Team";
-import { Tracks } from "@/components/sections/Tracks";
 
 /**
- * The whole site is one page. Every section is a Server Component reading from
- * src/config/site.ts; add "use client" to the smallest interactive piece only.
+ * PLACEHOLDER SITE: the hero is the whole page for now.
+ *
+ * About, Tracks, Schedule, Sponsors, Judges, Team, FAQ and Footer are written
+ * and still live in src/components/sections — they are left out here on
+ * purpose because their content in src/config/site.ts is still PLACEHOLDER.
+ * Render them again (and restore Apply on the first screen, CLAUDE.md priority
+ * #1) once the real event content lands.
+ *
+ * Every section is a Server Component reading from src/config/site.ts; add
+ * "use client" to the smallest interactive piece only.
  *
  * `ensureStatic = "navigation"` makes the build fail if anything in this route
  * starts rendering per request. CLAUDE.md requires this page to prerender as
@@ -21,18 +21,8 @@ export const ensureStatic = "navigation";
 
 export default function Home() {
   return (
-    <>
-      <main className="flex flex-col">
-        <Hero />
-        <About />
-        <Tracks />
-        <Schedule />
-        <Sponsors />
-        <Judges />
-        <Team />
-        <FAQ />
-      </main>
-      <Footer />
-    </>
+    <main className="flex flex-col">
+      <Hero />
+    </main>
   );
 }
