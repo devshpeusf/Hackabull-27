@@ -117,7 +117,8 @@ export type FaqItem = {
 };
 
 export const siteConfig = {
-  name: "Hackabull",
+  /** Eighth edition. The Roman numeral is part of the event name this cycle. */
+  name: "Hackabull VIII",
   /** Shown after the name in the title template and OG image. */
   shortDescription: "SHPE USF's spring hackathon",
   tagline: "PLACEHOLDER — one-line hook for the hero, pick with the theme.",
