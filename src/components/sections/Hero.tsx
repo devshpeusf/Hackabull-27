@@ -1,57 +1,28 @@
-import { registrationIsOpen, siteConfig, venueSummary } from "@/config/site";
+import { HeroStage } from "@/components/effects/hero-scene/HeroStage";
+import { siteConfig, venueSummary } from "@/config/site";
 
 /**
- * First screen. CLAUDE.md priority #1: date, venue, and Apply are visible
- * here with no gate and no scrolling. Keep that true for any visual redesign.
+ * First screen: the painted castle scene with the title lockup (venue,
+ * HACKABULL, season + year) and the logo.
+ *
+ * PLACEHOLDER: the date / Apply card was removed for this look, so Apply is
+ * not on the first screen. CLAUDE.md priority #1 needs date, location and
+ * Apply here before launch; bring Apply back once registration opens.
+ *
+ * The scene (layers, title, birds, wind) lives in
+ * src/components/effects/hero-scene; move or resize its pieces in config.ts.
  */
 export function Hero() {
-  const { name, tagline, date, venue, registrationUrl } = siteConfig;
+  const { name, date, logo } = siteConfig;
+  const year = date.start.slice(0, 4);
+  const subtitle = [date.season, year].filter(Boolean).join(" ");
 
   return (
-    <section
-      id="hero"
-      className="flex min-h-[100svh] flex-col justify-center gap-6 px-6 py-16 sm:px-10"
-    >
-      <p className="text-sm tracking-widest text-muted-foreground uppercase">
-        {siteConfig.organizer.name} presents
-      </p>
-
-      <h1 className="font-display text-5xl leading-none font-bold sm:text-7xl">
-        {name}
-      </h1>
-
-      <p className="max-w-xl text-lg text-muted-foreground">{tagline}</p>
-
-      <dl className="flex flex-col gap-2 text-base sm:flex-row sm:gap-8">
-        <div>
-          <dt className="text-xs tracking-widest text-muted-foreground uppercase">
-            When
-          </dt>
-          <dd className="font-medium">{date.display}</dd>
-        </div>
-        <div>
-          <dt className="text-xs tracking-widest text-muted-foreground uppercase">
-            Where
-          </dt>
-          <dd className="font-medium">{venueSummary()}</dd>
-          {venue.room ? (
-            <dd className="text-sm text-muted-foreground">{venue.room}</dd>
-          ) : null}
-        </div>
-      </dl>
-
-      <div>
-        {/* PLACEHOLDER styling — a real button component lands with the theme. */}
-        <a
-          href={registrationUrl}
-          {...(registrationIsOpen
-            ? { target: "_blank", rel: "noopener noreferrer" }
-            : {})}
-          className="inline-flex items-center rounded-md bg-primary px-6 py-3 text-base font-semibold text-primary-foreground"
-        >
-          {registrationIsOpen ? "Apply now" : "Applications open soon"}
-        </a>
-      </div>
-    </section>
+    <HeroStage
+      titleText={`${name} ${subtitle}`}
+      subtitle={subtitle}
+      tagline={venueSummary()}
+      logo={logo}
+    />
   );
 }

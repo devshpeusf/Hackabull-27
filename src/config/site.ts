@@ -13,6 +13,8 @@
 export type EventDate = {
   /** Human-readable date for headings and the Apply card. */
   display: string;
+  /** Season shown before the year under the hero title ("Spring" -> "Spring 2027"); empty shows the year alone. */
+  season: string;
   /** ISO 8601 with offset — feeds JSON-LD `startDate` and the OG image. */
   start: string;
   /** ISO 8601 with offset — feeds JSON-LD `endDate`. */
@@ -120,6 +122,12 @@ export const siteConfig = {
   description:
     "Hackabull is SHPE USF's spring hackathon at the University of South Florida. PLACEHOLDER — rewrite once the theme, date, and format are locked.",
 
+  /** Event logo, shown in the hero's top-left corner. 256x256 with a transparent background. */
+  logo: {
+    src: "/brand/logo.webp", // PLACEHOLDER — cleaned up from a photo of the draft; swap for the exported file.
+    alt: "Hackabull logo",
+  },
+
   /** Production origin. Drives metadataBase, sitemap, robots, and JSON-LD. */
   url: "https://hackabull-27.vercel.app", // PLACEHOLDER — swap for the real domain before launch.
 
@@ -135,6 +143,7 @@ export const siteConfig = {
 
   date: {
     display: "Spring 2027 — PLACEHOLDER, date not announced",
+    season: "Spring",
     start: "2027-03-20T09:00:00-04:00", // PLACEHOLDER
     end: "2027-03-21T17:00:00-04:00", // PLACEHOLDER
     timeZone: "America/New_York",

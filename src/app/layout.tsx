@@ -2,7 +2,7 @@ import type { Metadata } from "next";
 // PLACEHOLDER FONTS: Space Grotesk (display / headings) and Inter (body).
 // Swap both when the theme is chosen — CLAUDE.md requires a display font for
 // headings only and a readable font for body text, loaded through next/font.
-import { Space_Grotesk, Inter } from "next/font/google";
+import { Space_Grotesk, Inter, Cinzel } from "next/font/google";
 import { Analytics } from "@vercel/analytics/next";
 import { SpeedInsights } from "@vercel/speed-insights/next";
 import { siteConfig } from "@/config/site";
@@ -12,6 +12,16 @@ import "./globals.css";
 const display = Space_Grotesk({
   variable: "--font-display-face",
   subsets: ["latin"],
+  display: "swap",
+});
+
+// Title lettering only (SPRING 2027 and the venue under the HACKABULL art):
+// classical capitals to match the painted title. One weight only, and it's
+// on the first screen, so it keeps next/font's default preload.
+const titleFace = Cinzel({
+  variable: "--font-title-face",
+  subsets: ["latin"],
+  weight: "700",
   display: "swap",
 });
 
@@ -60,7 +70,7 @@ export default function RootLayout({ children }: LayoutProps<"/">) {
   return (
     <html
       lang="en"
-      className={`${display.variable} ${body.variable} h-full antialiased`}
+      className={`${display.variable} ${titleFace.variable} ${body.variable} h-full antialiased`}
     >
       <body className="flex min-h-full flex-col">
         {children}

@@ -42,6 +42,15 @@ updating the site is a one-file change.
 Anything not yet decided is marked `PLACEHOLDER` in the value itself. Search
 for that word to see what still needs filling in.
 
+### Change the hero scene
+
+The first screen's painted castle scene (layers, title, clouds, wind, birds)
+is set up in
+[`src/components/effects/hero-scene/config.ts`](./src/components/effects/hero-scene/config.ts).
+Moving or resizing a layer or the HACKABULL title is a one-file change
+there. Its [README](./src/components/effects/hero-scene/README.md) explains
+each setting and how to swap the artwork.
+
 ### Add a judge
 
 1. Save the headshot as `public/judges/first-last.webp` (see image rules below).
