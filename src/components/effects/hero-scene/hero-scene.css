@@ -187,24 +187,73 @@
     margin-right: calc(var(--title-ink-right) - 0.02em);
   }
 }
-/* Portrait phones: "SHPE USF · University of South Florida · Tampa, FL" is
-   wider than the screen, so break it after the organizer: pin + SHPE USF on
-   the first line, the venue right-aligned under it. */
 /* Leading space only: the line's flex gap supplies the space after the dot. */
 .hb-title-sep {
   white-space: pre;
 }
+/* Portrait phones: the full line is wider than the screen, so it becomes two
+   right-aligned lines, "SHPE USF · Tampa, FL" over "University of South
+   Florida", which also lets the text be bigger (see below). The university
+   (2nd part) moves last and takes a full line of its own; only the dot after
+   SHPE USF stays. Wide screens keep the one-line order. */
 @container (max-aspect-ratio: 4 / 5) {
   .hb-title-venue {
     flex-wrap: wrap;
-    row-gap: 0.25em;
+    justify-content: flex-end;
+    row-gap: 0.2em;
   }
-  .hb-title-venue .hb-title-sep {
-    display: none;
-  }
-  .hb-title-place {
+  .hb-title-venue .hb-title-part:nth-child(2) {
+    order: 1;
     flex-basis: 100%;
     text-align: right;
+  }
+  .hb-title-venue .hb-title-part:nth-child(2) .hb-title-sep {
+    display: none;
+  }
+}
+
+/* Portrait phones: the title text is small and sits over the brightest,
+   busiest part of the sky, so (1) a soft shade darkens the top of the sky
+   behind the title only, fading out before the castle, and (2) SPRING 2027
+   and the days get bigger. The scrim shares the title's layer (3) and comes
+   first in the DOM, so it sits under the text and over the sky, while the
+   castle and grass (5+) stay untouched. */
+.hb-scrim {
+  display: none;
+}
+@container (max-aspect-ratio: 4 / 5) {
+  .hb-scrim {
+    display: block;
+    position: absolute;
+    inset: 0 0 auto;
+    height: 52%;
+    z-index: 3;
+    pointer-events: none;
+    /* Holds its strength down past the dates line, then fades out before
+       the castle, so the sunlit-stone text never lands on bare cloud. */
+    background: linear-gradient(
+      180deg,
+      rgb(15 23 42 / 0.5) 0%,
+      rgb(15 23 42 / 0.42) 62%,
+      rgb(15 23 42 / 0) 100%
+    );
+  }
+  /* On the shade, the castle's sunlit stone reads better than the darker
+     shaded tone used on bigger screens. */
+  .hb-title {
+    --hb-sandstone: #e8b878;
+  }
+  /* Each part is on its own line now, so it can match the dates' size. */
+  .hb-title .hb-title-venue {
+    font-size: max(4.6cqw, 1rem);
+  }
+  .hb-title-subtitle {
+    font-size: 8.6cqw;
+  }
+  /* Extra class so this beats the base .hb-title-dates rule further down. */
+  .hb-title .hb-title-dates {
+    font-size: max(4.6cqw, 1rem);
+    margin-top: 1.8cqw;
   }
 }
 

@@ -67,14 +67,17 @@ export function HeroStage({
   subtitle: string;
   /** Leads the line above the title, e.g. "SHPE USF"; empty hides it. */
   kicker: string;
-  /** The rest of the line above the title, e.g. the venue; empty hides it. */
-  tagline: string;
+  /** The rest of the line above the title, e.g. [venue name, "Tampa, FL"].
+   *  Parts sit on one line on wide screens and stack on portrait phones. */
+  tagline: string[];
   /** One line under "Spring 2027", e.g. "March 27–28"; empty hides it. */
   dates: string;
   /** Top-left corner mark; empty src hides it. */
   logo: { src: string; alt: string };
 }) {
   const { stage, layers, title } = heroScene;
+  // "SHPE USF · University of South Florida · Tampa, FL", dropping empties.
+  const parts = [kicker, ...tagline].filter(Boolean);
   const p = title.placement;
   const pp = title.placementPortrait;
   const ps = title.placementShort;
@@ -107,16 +110,18 @@ export function HeroStage({
           year, then the days.
           The artwork is the visible HACKABULL; the heading's real text is the
           sr-only span. */}
+      {/* Phones only: soft shade behind the title for legibility. */}
+      <div className="hb-scrim" aria-hidden="true" />
+
       <div className="hb-title">
-        {tagline ? (
+        {parts.length ? (
           <p className="hb-title-tagline hb-title-venue">
-            {kicker ? (
-              <span>
-                {kicker}
-                <span className="hb-title-sep"> ·</span>
+            {parts.map((part, i) => (
+              <span key={part} className="hb-title-part">
+                {part}
+                {i < parts.length - 1 ? <span className="hb-title-sep"> ·</span> : null}
               </span>
-            ) : null}
-            <span className="hb-title-place">{tagline}</span>
+            ))}
           </p>
         ) : null}
         <h1 className="hb-title-heading">

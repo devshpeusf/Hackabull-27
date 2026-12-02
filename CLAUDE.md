@@ -149,6 +149,19 @@ Plan these from the start, not the night before:
 
 <!-- Newest first. ### YYYY-MM-DD — Short title, then bullets: file — what and why. -->
 
+### 2026-12-02 — Hero: easier to read on phones
+
+- `HeroStage.tsx`, `hero-scene.css`, `Hero.tsx` — portrait phones only:
+  - a soft dark shade over the top of the sky behind the title, holding its
+    strength past the dates and fading out before the castle (the castle and
+    grass draw above it);
+  - "SHPE USF · Tampa, FL" over "University of South Florida", two
+    right-aligned lines, so they can be 16px instead of 14px;
+  - SPRING 2027 and the days enlarged (about 26 -> 30px and 14 -> 16px at
+    390px wide) and in the castle's sunlit stone (#e8b878), which reads on the
+    shade; bigger screens keep the shaded tone.
+  Desktop is unchanged.
+
 ### 2026-12-02 — Event dates and organizer in the hero
 
 - `src/config/site.ts` — real dates: March 27–28, 2027 (`display`, new `days`,

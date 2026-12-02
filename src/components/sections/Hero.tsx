@@ -1,5 +1,5 @@
 import { HeroStage } from "@/components/effects/hero-scene/HeroStage";
-import { siteConfig, venueSummary } from "@/config/site";
+import { siteConfig } from "@/config/site";
 
 /**
  * First screen: the painted castle scene with the title lockup (venue,
@@ -13,7 +13,7 @@ import { siteConfig, venueSummary } from "@/config/site";
  * src/components/effects/hero-scene; move or resize its pieces in config.ts.
  */
 export function Hero() {
-  const { name, date, logo, organizer } = siteConfig;
+  const { name, date, logo, organizer, venue } = siteConfig;
   const year = date.start.slice(0, 4);
   const subtitle = [date.season, year].filter(Boolean).join(" ");
 
@@ -22,7 +22,7 @@ export function Hero() {
       titleText={`${name} ${subtitle}`}
       subtitle={subtitle}
       kicker={organizer.name}
-      tagline={venueSummary()}
+      tagline={[venue.name, `${venue.city}, ${venue.state}`]}
       dates={date.days}
       logo={logo}
     />
