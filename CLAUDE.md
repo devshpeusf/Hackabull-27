@@ -148,3 +148,68 @@ Plan these from the start, not the night before:
 ## Changelog
 
 <!-- Newest first. ### YYYY-MM-DD — Short title, then bullets: file — what and why. -->
+
+### 2026-12-02 — Hero: easier to read on phones
+
+- `HeroStage.tsx`, `hero-scene.css`, `Hero.tsx` — portrait phones only:
+  - a soft dark shade over the top of the sky behind the title, holding its
+    strength past the dates and fading out before the castle (the castle and
+    grass draw above it);
+  - "SHPE USF · Tampa, FL" over "University of South Florida", two
+    right-aligned lines, so they can be 16px instead of 14px;
+  - SPRING 2027 and the days enlarged (about 26 -> 30px and 14 -> 16px at
+    390px wide) and in the castle's sunlit stone (#e8b878), which reads on the
+    shade; bigger screens keep the shaded tone.
+  Desktop is unchanged.
+
+### 2026-12-02 — Event dates and organizer in the hero
+
+- `src/config/site.ts` — real dates: March 27–28, 2027 (`display`, new `days`,
+  `start`/`end`; the hours are still placeholders). Feeds the hero, OG image
+  and JSON-LD.
+- `Hero.tsx`, `HeroStage.tsx`, `hero-scene.css`, `HeroScene.tsx` — top line is
+  now "SHPE USF · University of South Florida · Tampa, FL" (organizer from
+  `site.ts`), splitting after SHPE USF on portrait phones so it fits. New
+  "March 27–28" line under SPRING 2027, both in the castle's shaded sandstone
+  (#b97a3c, dark enough to read over clouds). No icons. The days line is part
+  of the load-in.
+
+### 2026-12-02 — Hero: logo, text subtitle, no sound
+
+- `hero-scene/scene.ts`, `HeroScene.tsx` — a cancelled scene now bails before
+  touching the canvases. React's dev double-mount made the stale run call
+  `loseContext()` on the live run's shared WebGL context, freezing the hero.
+- `hero-scene/HeroStage.tsx`, `hero-scene.css`, `src/app/layout.tsx` — the
+  2027 artwork is replaced by "SPRING 2027" and the venue as text under
+  HACKABULL (Cinzel 700 via next/font), read from `site.ts` (new `date.season`)
+  so the year never needs new artwork.
+- `public/brand/logo.webp`, `site.ts` (`logo`) — bull logo top-left. Cleaned up
+  from a photo of the draft; swap for the designer's export at the same path.
+- Removed the ambient sound (button, `ambience.ts`, `ambience.mp3`) and
+  `title-2027.webp`: the team decided against them.
+- `Hero.tsx`, `HeroStage.tsx`, `hero-scene.css` — title lockup right-aligned to
+  the face of the last L in HACKABULL: venue above, SPRING 2027 below, both
+  white to match the artwork, with equal letter-to-letter gaps.
+- `HeroScene.tsx`, `hero-scene.css` — GSAP load-in: a haze clears off the scene,
+  then venue, HACKABULL and SPRING 2027 rise in (~2 s); the logo fades in with
+  the haze. The hidden
+  start state is CSS-only under `(prefers-reduced-motion: no-preference) and
+  (scripting: enabled)`, so reduced-motion and no-JS visitors see the finished
+  hero at once, and a 3.5 s CSS fallback reveals it if the script fails. The date /
+  Apply card was removed for this placeholder look. **Apply is no longer on the
+  first screen (priority #1); restore it before launch.**
+
+### 2026-12-01 — Placeholder hero: animated castle scene
+
+- `src/components/effects/hero-scene/*` — painted castle scene split into layers
+  (sky, landscape, castle, grass, title, birds) on a 1920 x 1080 stage. Static
+  `next/image` layers paint first and are the reduced-motion version; one client
+  component animates them (WebGL cloud drift and wind, GSAP-ticked bird flock,
+  opt-in ambient sound). All positions and speeds live in `config.ts`.
+- `src/components/sections/Hero.tsx` — hero now renders on the scene; date,
+  venue and Apply stay on the first screen in a dark glass card for contrast.
+- `src/app/globals.css` — imports `hero-scene.css`. It is plain CSS, not a CSS
+  Module, because the Tailwind loader rule in `next.config.ts` strips CSS Module
+  class names.
+- `public/hero/*` — layer artwork (WebP), bird sprite, ambience loop. First
+  screen measured at ~540 KB on desktop and phone (budget: 1 MB).

@@ -1,0 +1,345 @@
+/* Hero scene layers (imported from src/app/globals.css).
+ *
+ * Plain CSS rather than a CSS Module: next.config.ts routes every .css file
+ * through the Tailwind loader, which strips CSS Module class names. Every
+ * class here is prefixed hb- to stay out of the way of the rest of the site.
+ *
+ * Values that teams tweak (positions, sizes, focus) come
+ * from config.ts as CSS custom properties set inline by HeroStage; this file
+ * only says how the layers stack and scale.
+ *
+ * Stacking, back to front (all inside .hb-hero's stacking context):
+ *   1 static sky + landscape   2 back canvas   3 title   4 birds
+ *   5 static castle + grass    6 front canvas  10 logo
+ */
+
+.hb-hero {
+  position: relative;
+  /* Size containment needs a definite height. Exactly one screen tall, so
+     date and Apply never sit below the fold (CLAUDE.md priority #1); the
+     floor only stops it collapsing in tiny embedded views. */
+  height: 100svh;
+  min-height: 20rem;
+  overflow: hidden;
+  container-type: size;
+  isolation: isolate;
+  /* Average sky colour, shown for the instant before the first layer paints. */
+  background: #6f9fd8;
+}
+
+/* One stage px in screen px: the stage covers the hero like object-fit: cover. */
+.hb-stage {
+  --u: max(calc(100cqw / 1920), calc(100cqh / 1080));
+  --fx: var(--hero-focus-x);
+  --fy: var(--hero-focus-y);
+  position: absolute;
+  width: calc(1920 * var(--u));
+  height: calc(1080 * var(--u));
+  left: calc((100cqw - 1920 * var(--u)) * var(--fx));
+  top: calc((100cqh - 1080 * var(--u)) * var(--fy));
+  pointer-events: none;
+}
+
+@container (max-aspect-ratio: 4 / 5) {
+  .hb-stage {
+    --fx: var(--hero-focus-x-portrait);
+    --fy: var(--hero-focus-y-portrait);
+  }
+}
+
+/* A layer placed on the stage by its stage-px box (set inline). */
+.hb-layer {
+  position: absolute;
+  left: calc(var(--x) * var(--u));
+  top: calc(var(--y) * var(--u));
+  width: calc(var(--w) * var(--u));
+  height: calc(var(--h) * var(--u));
+}
+
+.hb-back {
+  z-index: 1;
+}
+.hb-front {
+  z-index: 5;
+}
+
+/* Once the animation has drawn its first frame, the static copies of the
+   animated layers step aside (they stay loaded: they are the textures). */
+.hb-hero[data-hero-live] .hb-animated {
+  visibility: hidden;
+}
+
+.hb-canvas {
+  position: absolute;
+  inset: 0;
+  width: 100%;
+  height: 100%;
+  pointer-events: none;
+  opacity: 0;
+}
+.hb-hero[data-hero-live] .hb-canvas {
+  opacity: 1;
+}
+.hb-back-canvas {
+  z-index: 2;
+}
+.hb-front-canvas {
+  z-index: 6;
+}
+
+.hb-birds {
+  z-index: 4;
+}
+
+/* Title lockup: venue above, HACKABULL artwork, SPRING 2027 under it. */
+.hb-title {
+  position: absolute;
+  z-index: 3;
+  right: var(--title-right);
+  top: var(--title-top);
+  width: var(--title-width);
+  pointer-events: none;
+}
+@container (max-aspect-ratio: 4 / 5) {
+  .hb-title {
+    right: var(--title-right-portrait);
+    top: var(--title-top-portrait);
+    width: var(--title-width-portrait);
+  }
+}
+@container (max-height: 30rem) and (min-aspect-ratio: 4 / 5) {
+  .hb-title {
+    right: var(--title-right-short);
+    top: var(--title-top-short);
+    width: var(--title-width-short);
+  }
+}
+.hb-title-word {
+  display: block;
+  width: 100%;
+  height: auto;
+}
+
+/* Every line is right-aligned to the face of the last L in HACKABULL: in the
+   1400px artwork it ends at x = 1370 (the 3D shadow runs on to 1380), so
+   30/1400 = 2.14% of the title's width in. The wrapper is an inline-size
+   container, so cqw here is % of the title's width and everything scales
+   with the artwork. */
+.hb-title {
+  container-type: inline-size;
+  --title-ink-right: 2.14cqw;
+  /* White, to match the HACKABULL artwork (organizer + venue line). */
+  --hb-title-ink: #fff;
+  /* Castle sandstone in its shaded tone (the castle's stone runs from about
+     rgb(199 137 71) in shade to rgb(236 191 147) in sun): dark enough to
+     read over the white clouds. SPRING 2027 and the days under it. */
+  --hb-sandstone: #b97a3c;
+}
+.hb-title-heading {
+  position: relative;
+  margin: 0;
+}
+
+.hb-title-subtitle,
+.hb-title-tagline {
+  display: flex;
+  justify-content: flex-end;
+  align-items: center;
+  font-family: var(--font-title-face), serif;
+  font-weight: 700;
+  line-height: 1.1;
+  white-space: nowrap;
+}
+/* Equal visual gaps (5.3% of the title width) between the letters of each
+   line: venue baseline -> HACKABULL cap tops, and HACKABULL baseline ->
+   SPRING cap tops. Measured against the artwork, whose letters run from row
+   18 to the baseline at row 196 of 245; the swash under K-A hangs below. */
+.hb-title-subtitle {
+  margin-top: 0.8cqw;
+  font-size: 7.4cqw;
+  letter-spacing: 0.12em;
+  /* Letter-spacing leaves a gap after the last letter; pull it back out so
+     the 7 itself lands on the alignment edge. */
+  margin-right: calc(var(--title-ink-right) - 0.12em);
+  color: var(--hb-sandstone);
+  /* Just a whisper of shadow to lift it off the sky; the shaded-stone tone
+     carries the contrast on its own. */
+  text-shadow: 0 0.03em 0.12em rgb(15 23 42 / 0.22);
+}
+.hb-title-tagline {
+  gap: 0.4em;
+  margin: 0 calc(var(--title-ink-right) - 0.06em) 3.2cqw 0;
+  /* Floor keeps it legible on phones, where the title is only ~335px wide. */
+  font-size: max(3.1cqw, 0.875rem);
+  letter-spacing: 0.06em;
+  /* Same white as SPRING 2027; the dark halo keeps it readable over the
+     white clouds (WCAG AA). */
+  color: var(--hb-title-ink);
+  text-shadow:
+    0 0.05em 0.2em rgb(15 23 42 / 0.65),
+    0 0 0.6em rgb(15 23 42 / 0.4);
+}
+/* Portrait phones: the line is as wide as the title, so tighten the tracking
+   to keep it inside the screen's side margins. */
+@container (max-aspect-ratio: 4 / 5) {
+  .hb-title-tagline {
+    letter-spacing: 0.02em;
+    margin-right: calc(var(--title-ink-right) - 0.02em);
+  }
+}
+/* Leading space only: the line's flex gap supplies the space after the dot. */
+.hb-title-sep {
+  white-space: pre;
+}
+/* Portrait phones: the full line is wider than the screen, so it becomes two
+   right-aligned lines, "SHPE USF · Tampa, FL" over "University of South
+   Florida", which also lets the text be bigger (see below). The university
+   (2nd part) moves last and takes a full line of its own; only the dot after
+   SHPE USF stays. Wide screens keep the one-line order. */
+@container (max-aspect-ratio: 4 / 5) {
+  .hb-title-venue {
+    flex-wrap: wrap;
+    justify-content: flex-end;
+    row-gap: 0.2em;
+  }
+  .hb-title-venue .hb-title-part:nth-child(2) {
+    order: 1;
+    flex-basis: 100%;
+    text-align: right;
+  }
+  .hb-title-venue .hb-title-part:nth-child(2) .hb-title-sep {
+    display: none;
+  }
+}
+
+/* Portrait phones: the title text is small and sits over the brightest,
+   busiest part of the sky, so (1) a soft shade darkens the top of the sky
+   behind the title only, fading out before the castle, and (2) SPRING 2027
+   and the days get bigger. The scrim shares the title's layer (3) and comes
+   first in the DOM, so it sits under the text and over the sky, while the
+   castle and grass (5+) stay untouched. */
+.hb-scrim {
+  display: none;
+}
+@container (max-aspect-ratio: 4 / 5) {
+  .hb-scrim {
+    display: block;
+    position: absolute;
+    inset: 0 0 auto;
+    height: 52%;
+    z-index: 3;
+    pointer-events: none;
+    /* Holds its strength down past the dates line, then fades out before
+       the castle, so the sunlit-stone text never lands on bare cloud. */
+    background: linear-gradient(
+      180deg,
+      rgb(15 23 42 / 0.5) 0%,
+      rgb(15 23 42 / 0.42) 62%,
+      rgb(15 23 42 / 0) 100%
+    );
+  }
+  /* On the shade, the castle's sunlit stone reads better than the darker
+     shaded tone used on bigger screens. */
+  .hb-title {
+    --hb-sandstone: #e8b878;
+  }
+  /* Each part is on its own line now, so it can match the dates' size. */
+  .hb-title .hb-title-venue {
+    font-size: max(4.6cqw, 1rem);
+  }
+  .hb-title-subtitle {
+    font-size: 8.6cqw;
+  }
+  /* Extra class so this beats the base .hb-title-dates rule further down. */
+  .hb-title .hb-title-dates {
+    font-size: max(4.6cqw, 1rem);
+    margin-top: 1.8cqw;
+  }
+}
+
+/* The days line under SPRING 2027: same look as the line above HACKABULL,
+   tucked closer so it reads as part of the date. */
+.hb-title-dates {
+  margin-top: 1.6cqw;
+  margin-bottom: 0;
+  color: var(--hb-sandstone);
+  /* Same light shadow as SPRING 2027 (overrides the white line's stronger
+     halo it shares a class with). */
+  text-shadow: 0 0.03em 0.12em rgb(15 23 42 / 0.22);
+}
+
+/* Overlay for the logo: above every scene layer, and click-through except
+   for what's inside it. */
+.hb-content {
+  position: absolute;
+  inset: 0;
+  z-index: 10;
+  pointer-events: none;
+}
+
+/* Logo, top-left. The thin ring and shadow separate its blue edge from the
+   similar blue sky behind it. */
+.hb-logo {
+  position: absolute;
+  /* Inset well clear of the corner so it reads as placed, not stuck there. */
+  top: 2rem;
+  left: 2.25rem;
+  width: 3.5rem;
+  height: 3.5rem;
+  border-radius: 50%;
+  box-shadow:
+    0 0 0 2px rgb(255 255 255 / 0.85),
+    0 0.25rem 0.75rem rgb(15 23 42 / 0.35);
+}
+@container (max-aspect-ratio: 4 / 5) {
+  .hb-logo {
+    top: 1.25rem;
+    left: 1.25rem;
+    width: 2.75rem;
+    height: 2.75rem;
+  }
+}
+@container (max-height: 30rem) and (min-aspect-ratio: 4 / 5) {
+  .hb-logo {
+    top: 0.75rem;
+    left: 0.75rem;
+    width: 2.5rem;
+    height: 2.5rem;
+  }
+}
+
+/* Load-in (driven by GSAP in HeroScene.tsx). Before it runs, the title lines
+   and logo start hidden and a sky-coloured haze covers the scene, so there is
+   no flash of the finished hero before the animation. This only applies when
+   motion is allowed and scripts run: reduced-motion and no-JS visitors get
+   the finished hero straight away. If the script fails, the fallback
+   animation reveals everything at 3.5 s anyway. */
+.hb-veil {
+  display: none;
+}
+@media (prefers-reduced-motion: no-preference) and (scripting: enabled) {
+  .hb-hero:not([data-intro-done]) :is(.hb-title-tagline, .hb-title-word, .hb-title-subtitle, .hb-logo) {
+    opacity: 0;
+    animation: hb-intro-fallback-in 0s 3.5s forwards;
+  }
+  .hb-hero:not([data-intro-done]) .hb-veil {
+    display: block;
+    position: absolute;
+    inset: 0;
+    /* Above every scene layer and canvas (max 6), under the logo (10). */
+    z-index: 7;
+    pointer-events: none;
+    background: linear-gradient(180deg, #dce8f6 0%, #eef3f9 55%, #f4f1ea 100%);
+    animation: hb-intro-fallback-out 0s 3.5s forwards;
+  }
+}
+@keyframes hb-intro-fallback-in {
+  to {
+    opacity: 1;
+  }
+}
+@keyframes hb-intro-fallback-out {
+  to {
+    opacity: 0;
+  }
+}
